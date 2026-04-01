@@ -3,17 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bingo de Sílabas</title>
+  <title>Bingo de Palabras</title>
 
-  <!-- Fuentes: Fraunces (display) + DM Sans (body) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,700;0,9..144,900;1,9..144,700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,700;0,9..144,900;1,9..144,700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
 
   <style>
-    /* =====================================================
-       VARIABLES Y RESET
-    ===================================================== */
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
@@ -26,12 +22,8 @@
       --border:      #e8ddd0;
       --chip-bg:     #f0e8dc;
       --chip-new:    #d4500a;
-      --shadow:      0 4px 24px rgba(26,18,7,.10);
-      --radius:      18px;
-    }
-
-    html, body {
-      height: 100%;
+      --shadow:      0 4px 32px rgba(26,18,7,.11);
+      --radius:      20px;
     }
 
     body {
@@ -42,23 +34,19 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 40px 20px 60px;
-      /* Textura de papel sutil */
+      padding: 40px 20px 70px;
       background-image:
-        radial-gradient(circle at 20% 10%, rgba(212,80,10,.05) 0%, transparent 55%),
-        radial-gradient(circle at 80% 90%, rgba(212,80,10,.04) 0%, transparent 50%);
+        radial-gradient(circle at 15% 10%, rgba(212,80,10,.06) 0%, transparent 50%),
+        radial-gradient(circle at 85% 90%, rgba(212,80,10,.04) 0%, transparent 50%);
     }
 
-    /* =====================================================
-       ENCABEZADO
-    ===================================================== */
+    /* ENCABEZADO */
     header {
       text-align: center;
-      margin-bottom: 40px;
+      margin-bottom: 36px;
     }
 
     .title-eyebrow {
-      font-family: 'DM Sans', sans-serif;
       font-size: .72rem;
       font-weight: 600;
       letter-spacing: .18em;
@@ -69,7 +57,7 @@
 
     h1 {
       font-family: 'Fraunces', serif;
-      font-size: clamp(2.4rem, 6vw, 3.6rem);
+      font-size: clamp(2.2rem, 5.5vw, 3.4rem);
       font-weight: 900;
       line-height: 1.05;
       color: var(--ink);
@@ -81,95 +69,91 @@
     }
 
     .subtitle {
-      margin-top: 10px;
-      font-size: .9rem;
+      margin-top: 8px;
+      font-size: .88rem;
       color: var(--muted);
     }
 
-    /* =====================================================
-       TARJETA PRINCIPAL (sílaba actual)
-    ===================================================== */
+    /* TARJETA PRINCIPAL */
     .card {
       background: var(--card-bg);
       border: 2px solid var(--border);
       border-radius: var(--radius);
       box-shadow: var(--shadow);
-      width: min(380px, 100%);
-      padding: 40px 32px 32px;
+      width: min(600px, 100%);
+      padding: 44px 40px 36px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 28px;
-      margin-bottom: 32px;
+      gap: 32px;
+      margin-bottom: 36px;
     }
 
-    /* Contador de progreso */
     .progress-info {
-      font-size: .78rem;
+      font-size: .76rem;
       color: var(--muted);
       letter-spacing: .04em;
       align-self: flex-end;
     }
 
-    /* ---- Sílaba grande ---- */
-    .syllable-display {
-      width: 180px;
-      height: 180px;
-      border-radius: 50%;
+    /* Area de la palabra grande */
+    .word-display {
+      width: 100%;
+      min-height: 150px;
       background: var(--accent-soft);
       border: 3px solid var(--accent);
+      border-radius: 16px;
       display: flex;
       align-items: center;
       justify-content: center;
       position: relative;
-      overflow: hidden;
+      padding: 28px 36px;
     }
 
-    .syllable-display::before {
+    .word-display::before {
       content: '';
       position: absolute;
       inset: 0;
-      border-radius: 50%;
-      background: radial-gradient(circle at 35% 30%, rgba(255,255,255,.6), transparent 65%);
+      border-radius: 14px;
+      background: linear-gradient(135deg, rgba(255,255,255,.45) 0%, transparent 60%);
       pointer-events: none;
     }
 
-    #current-syllable {
-      font-family: 'Fraunces', serif;
-      font-size: 5rem;
-      font-weight: 900;
-      color: var(--accent);
-      line-height: 1;
-      /* estado inicial: oculto */
-      opacity: 0;
-      transform: scale(.5) rotate(-8deg);
-      transition: none;
-    }
-
-    /* animación de entrada */
-    #current-syllable.pop-in {
-      animation: popIn .45s cubic-bezier(.34,1.56,.64,1) forwards;
-    }
-
-    @keyframes popIn {
-      0%   { opacity: 0; transform: scale(.5) rotate(-8deg); }
-      60%  { opacity: 1; transform: scale(1.08) rotate(3deg); }
-      100% { opacity: 1; transform: scale(1) rotate(0deg); }
-    }
-
-    /* texto placeholder cuando aún no hay sílaba */
-    .placeholder-text {
-      font-family: 'DM Sans', sans-serif;
-      font-size: .9rem;
+    #placeholder-text {
+      font-size: .95rem;
       color: var(--muted);
-      position: absolute;
       text-align: center;
-      padding: 0 16px;
+      position: absolute;
       pointer-events: none;
       transition: opacity .2s;
     }
 
-    /* ---- Botones ---- */
+    /* La palabra: muy grande para verse desde lejos */
+    #current-word {
+      font-family: 'Fraunces', serif;
+      font-weight: 900;
+      color: var(--accent);
+      line-height: 1.1;
+      text-align: center;
+      font-size: clamp(2.6rem, 8vw, 5rem);
+      letter-spacing: .04em;
+      opacity: 0;
+      transform: scale(.6) translateY(12px);
+      transition: none;
+      word-break: break-word;
+    }
+
+    #current-word.pop-in {
+      animation: popIn .4s cubic-bezier(.34,1.56,.64,1) forwards;
+    }
+
+    @keyframes popIn {
+      0%   { opacity: 0; transform: scale(.6) translateY(12px); }
+      65%  { opacity: 1; transform: scale(1.04) translateY(-3px); }
+      100% { opacity: 1; transform: scale(1)    translateY(0);    }
+    }
+
+    /* BOTONES */
     .btn-group {
       display: flex;
       gap: 12px;
@@ -178,15 +162,14 @@
 
     .btn {
       flex: 1;
-      padding: 14px 20px;
+      padding: 15px 20px;
       border-radius: 12px;
       font-family: 'DM Sans', sans-serif;
-      font-size: .95rem;
+      font-size: .97rem;
       font-weight: 600;
       cursor: pointer;
       border: 2px solid transparent;
       transition: transform .12s, box-shadow .12s, background .15s;
-      letter-spacing: .01em;
     }
 
     .btn:active { transform: scale(.96); }
@@ -194,12 +177,12 @@
     .btn-primary {
       background: var(--accent);
       color: #fff;
-      box-shadow: 0 3px 12px rgba(212,80,10,.35);
+      box-shadow: 0 3px 14px rgba(212,80,10,.36);
     }
 
     .btn-primary:hover:not(:disabled) {
       background: #b84208;
-      box-shadow: 0 5px 18px rgba(212,80,10,.45);
+      box-shadow: 0 5px 20px rgba(212,80,10,.46);
     }
 
     .btn-primary:disabled {
@@ -220,9 +203,7 @@
       border-color: var(--muted);
     }
 
-    /* =====================================================
-       HISTORIAL
-    ===================================================== */
+    /* HISTORIAL */
     .history-section {
       width: min(700px, 100%);
     }
@@ -236,7 +217,7 @@
 
     .history-title {
       font-family: 'Fraunces', serif;
-      font-size: 1.25rem;
+      font-size: 1.2rem;
       font-weight: 700;
     }
 
@@ -245,7 +226,6 @@
       color: var(--muted);
     }
 
-    /* Barra de progreso */
     .progress-bar-wrap {
       height: 5px;
       background: var(--border);
@@ -262,31 +242,28 @@
       width: 0%;
     }
 
-    /* Chips de sílabas */
     #history-container {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      min-height: 60px;
+      min-height: 52px;
     }
 
     .chip {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 6px 16px;
+      padding: 6px 14px;
       border-radius: 99px;
       background: var(--chip-bg);
       color: var(--ink);
       font-family: 'Fraunces', serif;
-      font-size: 1rem;
+      font-size: .9rem;
       font-weight: 700;
       border: 1.5px solid var(--border);
-      /* animación de entrada del chip */
-      animation: chipSlide .3s ease both;
+      animation: chipSlide .28s ease both;
     }
 
-    /* El último chip (más reciente) se destaca */
     .chip.chip--latest {
       background: var(--chip-new);
       color: #fff;
@@ -294,24 +271,22 @@
     }
 
     @keyframes chipSlide {
-      from { opacity: 0; transform: translateY(8px) scale(.85); }
-      to   { opacity: 1; transform: translateY(0)  scale(1);    }
+      from { opacity: 0; transform: translateY(8px) scale(.84); }
+      to   { opacity: 1; transform: translateY(0)   scale(1);   }
     }
 
-    /* Mensaje cuando el historial está vacío */
     .history-empty {
       width: 100%;
       text-align: center;
       color: var(--muted);
-      font-size: .88rem;
-      padding: 20px 0;
+      font-size: .87rem;
+      padding: 18px 0;
     }
 
-    /* Mensaje de bingo / todas las sílabas usadas */
     .bingo-banner {
       display: none;
       margin-top: 24px;
-      padding: 18px 24px;
+      padding: 20px 28px;
       background: #fff8f0;
       border: 2px solid var(--accent);
       border-radius: var(--radius);
@@ -332,12 +307,9 @@
       color: var(--muted);
     }
 
-    /* =====================================================
-       FOOTER
-    ===================================================== */
     footer {
-      margin-top: 50px;
-      font-size: .75rem;
+      margin-top: 52px;
+      font-size: .74rem;
       color: var(--border);
       text-align: center;
     }
@@ -345,109 +317,108 @@
 </head>
 <body>
 
-  <!-- ========== ENCABEZADO ========== -->
   <header>
     <p class="title-eyebrow">🎲 Juego educativo</p>
-    <h1>Bingo de <em>Sílabas</em></h1>
-    <p class="subtitle">Presiona el botón para sacar una sílaba al azar</p>
+    <h1>Bingo de <em>Palabras</em></h1>
+    <p class="subtitle">Presiona el botón para sacar una palabra al azar</p>
   </header>
 
-  <!-- ========== TARJETA PRINCIPAL ========== -->
   <div class="card">
-    <span class="progress-info" id="progress-info">0 / 0 sílabas usadas</span>
+    <span class="progress-info" id="progress-info">0 / 0 palabras usadas</span>
 
-    <!-- Círculo con la sílaba actual -->
-    <div class="syllable-display">
-      <span class="placeholder-text" id="placeholder-text">Presiona<br/>"Nueva sílaba"</span>
-      <span id="current-syllable"></span>
+    <div class="word-display">
+      <span id="placeholder-text">Presiona "Nueva palabra"</span>
+      <span id="current-word"></span>
     </div>
 
-    <!-- Botones de acción -->
     <div class="btn-group">
-      <button class="btn btn-primary" id="btn-next">Nueva sílaba</button>
+      <button class="btn btn-primary" id="btn-next">Nueva palabra</button>
       <button class="btn btn-secondary" id="btn-reset">Reiniciar</button>
     </div>
   </div>
 
-  <!-- ========== HISTORIAL ========== -->
   <section class="history-section">
     <div class="history-header">
       <h2 class="history-title">Historial</h2>
-      <span class="history-count" id="history-count">0 sílabas</span>
+      <span class="history-count" id="history-count">0 palabras</span>
     </div>
 
-    <!-- Barra de progreso visual -->
     <div class="progress-bar-wrap">
       <div class="progress-bar-fill" id="progress-bar"></div>
     </div>
 
-    <!-- Chips generados dinámicamente -->
     <div id="history-container">
-      <p class="history-empty" id="history-empty">Aún no ha salido ninguna sílaba.</p>
+      <p class="history-empty" id="history-empty">Aún no ha salido ninguna palabra.</p>
     </div>
 
-    <!-- Banner de fin de ronda -->
     <div class="bingo-banner" id="bingo-banner">
-      <p>🎉 ¡Todas las sílabas han salido!</p>
+      <p>🎉 ¡Todas las palabras han salido!</p>
       <small>Presiona "Reiniciar" para comenzar una nueva ronda.</small>
     </div>
   </section>
 
-  <footer>Bingo de Sílabas &mdash; Juego educativo en español</footer>
+  <footer>Bingo de Palabras &mdash; Juego educativo en español</footer>
 
-  <!-- ========== JAVASCRIPT ========== -->
   <script>
     /* ============================================================
-       LISTA PREDEFINIDA DE SÍLABAS EN ESPAÑOL
-       Incluye sílabas simples (CV, VC, CVC) y algunas trabadas.
+       LISTA EXACTA DE PALABRAS — separadas por guiones (sílabas).
+       No se agregan ni generan palabras fuera de esta lista.
     ============================================================ */
-    const TODAS_LAS_SILABAS = [
-      // Lista exacta de 55 sílabas definida por el usuario
-      "ba","be","bi","bo","bu",
-      "ca","ce","ci","co","cu",
-      "da","de","di","do","du",
-      "fa","fe","fi","fo","fu",
-      "ga","ge","gi","go","gu",
-      "la","le","li","lo","lu",
-      "ma","me","mi","mo","mu",
-      "na","ne","ni","no","nu",
-      "pa","pe","pi","po","pu",
-      "sa","se","si","so","su",
-      "ta","te","ti","to","tu"
+    const TODAS_LAS_PALABRAS = [
+      "pa-lo-ma", "pe-lo-ta", "za-pa-to", "to-ma-te", "ca-mi-no",
+      "co-mi-da", "co-ci-na", "cu-ra-do", "la-va-do", "se-ca-do",
+      "he-la-do", "du-ra-do", "sa-la-do", "mo-ja-do", "pe-ga-do",
+      "li-ma-da", "ti-je-ra", "te-le-vi-sor", "ca-mi-sa", "ca-be-za",
+      "ro-pa-je", "me-di-na", "bo-ni-to", "ba-la-da", "ma-le-ta",
+      "mo-ne-da", "ca-de-na", "la-ti-do", "so-ni-do",
+      "ma-no", "ma-pa", "ma-la", "ma-ma", "me-sa", "me-ta",
+      "mi-sa", "mi-la", "mo-no", "mu-la",
+      "pa-pa", "pa-to", "pa-la", "pe-lo", "pe-ra", "pe-so", 
+      "pi-la", "po-lo", "pu-ma",
+      "la-ta", "la-na", "le-na", "le-to", "li-ma", "li-na",
+      "lo-ma", "lo-na", "lu-na", "lu-pa",
+      "sa-la", "sa-po", "se-da", "se-ta", "si-la", "si-ta",
+      "so-pa", "so-la", "su-mo", "su-la",
+      "ta-pa", "ta-la", "te-la", "te-ma", "ti-na", "ti-ta",
+      "to-ma", "to-la", "tu-ma", "tu-la",
+      "ca-sa", "ca-ma", "ca-pa", "ce-na", "ce-la", "ci-ma",
+      "ci-ta", "co-sa", "co-ma", "cu-na",
+      "na-na", "na-ta", "ne-na", "ni-na", "no-ta", "nu-ca",
+      "da-do", "de-do", "di-a", "do-ma", "du-na",
+      "fa-ma", "fi-na", "fo-co",
+      "ga-to", "ga-ma", "ge-la", "gi-ra", "go-ma", "gu-sa"
     ];
 
     /* ============================================================
        ESTADO DEL JUEGO
     ============================================================ */
-    let disponibles = [];   // sílabas que aún no han salido
-    let historial   = [];   // sílabas que ya salieron (en orden)
+    let disponibles = [];   // palabras que aún no han salido
+    let historial   = [];   // palabras que ya salieron, en orden
 
     /* ============================================================
        REFERENCIAS AL DOM
     ============================================================ */
-    const elSilaba       = document.getElementById('current-syllable');
-    const elPlaceholder  = document.getElementById('placeholder-text');
-    const elHistorial    = document.getElementById('history-container');
-    const elEmpty        = document.getElementById('history-empty');
-    const elCount        = document.getElementById('history-count');
-    const elProgress     = document.getElementById('progress-info');
-    const elProgressBar  = document.getElementById('progress-bar');
-    const elBingo        = document.getElementById('bingo-banner');
-    const btnNext        = document.getElementById('btn-next');
-    const btnReset       = document.getElementById('btn-reset');
+    const elPalabra     = document.getElementById('current-word');
+    const elPlaceholder = document.getElementById('placeholder-text');
+    const elHistorial   = document.getElementById('history-container');
+    const elEmpty       = document.getElementById('history-empty');
+    const elCount       = document.getElementById('history-count');
+    const elProgress    = document.getElementById('progress-info');
+    const elProgressBar = document.getElementById('progress-bar');
+    const elBingo       = document.getElementById('bingo-banner');
+    const btnNext       = document.getElementById('btn-next');
+    const btnReset      = document.getElementById('btn-reset');
 
     /* ============================================================
        INICIALIZAR / REINICIAR
     ============================================================ */
     function inicializar() {
-      // Copia aleatoriamente la lista maestra
-      disponibles = [...TODAS_LAS_SILABAS];
+      disponibles = [...TODAS_LAS_PALABRAS];
       historial   = [];
 
-      // Limpiar UI
-      elSilaba.textContent = '';
-      elSilaba.classList.remove('pop-in');
-      elSilaba.style.opacity = '0';
+      elPalabra.textContent = '';
+      elPalabra.classList.remove('pop-in');
+      elPalabra.style.opacity = '0';
       elPlaceholder.style.opacity = '1';
 
       elHistorial.innerHTML = '';
@@ -461,32 +432,29 @@
     }
 
     /* ============================================================
-       SACAR UNA NUEVA SÍLABA ALEATORIA
+       SACAR UNA NUEVA PALABRA ALEATORIA
     ============================================================ */
-    function nuevaSilaba() {
+    function nuevaPalabra() {
       if (disponibles.length === 0) return;
 
-      // Elegir índice aleatorio
-      const idx      = Math.floor(Math.random() * disponibles.length);
-      const silaba   = disponibles.splice(idx, 1)[0]; // extraer de disponibles
-      historial.push(silaba);
+      // Elegir y extraer un índice aleatorio
+      const idx     = Math.floor(Math.random() * disponibles.length);
+      const palabra = disponibles.splice(idx, 1)[0];
+      historial.push(palabra);
 
-      // — Mostrar sílaba con animación —
+      // Ocultar placeholder
       elPlaceholder.style.opacity = '0';
 
-      // Reiniciar animación quitando y volviendo a añadir la clase
-      elSilaba.classList.remove('pop-in');
-      void elSilaba.offsetWidth; // forzar reflow para reiniciar la animación
-      elSilaba.textContent = silaba.toUpperCase();
-      elSilaba.classList.add('pop-in');
+      // Reiniciar animación (quitar clase → reflow → volver a añadir)
+      elPalabra.classList.remove('pop-in');
+      void elPalabra.offsetWidth;
+      elPalabra.textContent = palabra.toUpperCase();
+      elPalabra.classList.add('pop-in');
 
-      // — Actualizar historial de chips —
-      actualizarHistorial(silaba);
-
-      // — Actualizar contadores y barra —
+      actualizarHistorial(palabra);
       actualizarContadores();
 
-      // — Verificar si se agotaron las sílabas —
+      // Verificar fin de ronda
       if (disponibles.length === 0) {
         btnNext.disabled = true;
         elBingo.classList.add('visible');
@@ -494,20 +462,19 @@
     }
 
     /* ============================================================
-       ACTUALIZAR EL HISTORIAL DE CHIPS
+       ACTUALIZAR CHIPS DEL HISTORIAL
     ============================================================ */
-    function actualizarHistorial(nuevaSilabaAgregada) {
-      // Ocultar mensaje vacío
+    function actualizarHistorial(palabraAgregada) {
       elEmpty.style.display = 'none';
 
-      // Quitar el estilo "latest" del chip anterior
+      // Quitar resaltado del chip anterior
       const anteriorLatest = elHistorial.querySelector('.chip--latest');
       if (anteriorLatest) anteriorLatest.classList.remove('chip--latest');
 
-      // Crear nuevo chip
+      // Crear nuevo chip resaltado
       const chip = document.createElement('span');
       chip.classList.add('chip', 'chip--latest');
-      chip.textContent = nuevaSilabaAgregada.toUpperCase();
+      chip.textContent = palabraAgregada.toUpperCase();
       elHistorial.appendChild(chip);
     }
 
@@ -515,22 +482,21 @@
        ACTUALIZAR CONTADORES Y BARRA DE PROGRESO
     ============================================================ */
     function actualizarContadores() {
-      const total   = TODAS_LAS_SILABAS.length;
-      const usadas  = historial.length;
-      const pct     = total > 0 ? (usadas / total) * 100 : 0;
+      const total  = TODAS_LAS_PALABRAS.length;
+      const usadas = historial.length;
+      const pct    = total > 0 ? (usadas / total) * 100 : 0;
 
-      elCount.textContent   = `${usadas} sílaba${usadas !== 1 ? 's' : ''}`;
-      elProgress.textContent = `${usadas} / ${total} sílabas usadas`;
+      elCount.textContent    = `${usadas} palabra${usadas !== 1 ? 's' : ''}`;
+      elProgress.textContent = `${usadas} / ${total} palabras usadas`;
       elProgressBar.style.width = `${pct}%`;
     }
 
     /* ============================================================
        EVENTOS
     ============================================================ */
-    btnNext.addEventListener('click', nuevaSilaba);
+    btnNext.addEventListener('click', nuevaPalabra);
 
     btnReset.addEventListener('click', () => {
-      // Pequeña confirmación visual: el botón parpadea antes de reiniciar
       btnReset.textContent = '¡Reiniciado!';
       setTimeout(() => {
         btnReset.textContent = 'Reiniciar';
